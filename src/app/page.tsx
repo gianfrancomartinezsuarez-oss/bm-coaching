@@ -27,23 +27,6 @@ const steps = [
   { icon: Video, title: "3. Sesiones online", text: "Avanzamos juntos con seguimiento continuo." },
 ];
 
-const testimonials = [
-  {
-    name: "Laura G.",
-    role: "Emprendedora",
-    text: "En tres meses pasé de tener una idea a lanzar mi negocio. Las sesiones me dieron claridad y foco.",
-  },
-  {
-    name: "Carlos M.",
-    role: "Jefe de proyecto",
-    text: "Aprendí a delegar y a liderar a mi equipo sin quemarme. Un antes y un después en mi carrera.",
-  },
-  {
-    name: "Andrea R.",
-    role: "Estudiante",
-    text: "Me ayudó a ganar confianza y a organizarme. Ahora sé lo que quiero y cómo conseguirlo.",
-  },
-];
 
 export default function Home() {
   return (
@@ -67,9 +50,9 @@ export default function Home() {
               <Link href="/panel" className="btn-outline">Reservar sesión</Link>
             </div>
             <div className="mt-10 flex gap-8 text-sm">
-              <div><p className="text-2xl font-bold text-brand-900">+200</p><p className="text-slate-500">clientes</p></div>
-              <div><p className="text-2xl font-bold text-brand-900">+1.500</p><p className="text-slate-500">sesiones</p></div>
-              <div><p className="text-2xl font-bold text-brand-900">4,9/5</p><p className="text-slate-500">valoración</p></div>
+              <div><p className="text-2xl font-bold text-brand-900">100%</p><p className="text-slate-500">online</p></div>
+              <div><p className="text-2xl font-bold text-brand-900">60 min</p><p className="text-slate-500">por sesión</p></div>
+              <div><p className="text-2xl font-bold text-brand-900">1 a 1</p><p className="text-slate-500">personalizado</p></div>
             </div>
           </div>
           <div className="card mx-auto w-full max-w-md bg-white/80">
@@ -127,9 +110,8 @@ export default function Home() {
           <div>
             <h2 className="text-3xl font-bold">Sobre mí</h2>
             <p className="mt-4 text-brand-100">
-              Soy coach certificado con más de 8 años de experiencia acompañando a personas y profesionales
-              en procesos de cambio. Mi enfoque combina herramientas de coaching, psicología positiva y
-              planificación práctica para que cada sesión se traduzca en acciones concretas.
+              Acompaño a personas y profesionales en procesos de cambio. Mi enfoque combina herramientas de
+              coaching y planificación práctica para que cada sesión se traduzca en acciones concretas.
             </p>
             <p className="mt-3 text-brand-100">
               Creo que todos tenemos las respuestas dentro; mi trabajo es ayudarte a encontrarlas y a
@@ -152,15 +134,14 @@ export default function Home() {
       <section id="testimonios" className="scroll-mt-20 bg-slate-50 py-20">
         <div className="container-x">
           <h2 className="text-center text-3xl font-bold text-brand-900">Lo que dicen mis clientes</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
+            Las opiniones de las personas que han trabajado conmigo aparecerán aquí.
+          </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <figure key={t.name} className="card">
-                <Quote className="h-6 w-6 text-brand-500" />
-                <blockquote className="mt-3 text-sm text-slate-700">“{t.text}”</blockquote>
-                <figcaption className="mt-4 text-sm">
-                  <span className="font-semibold text-brand-900">{t.name}</span>
-                  <span className="text-slate-500"> · {t.role}</span>
-                </figcaption>
+            {[1, 2, 3].map((n) => (
+              <figure key={n} className="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-sm text-slate-400">
+                <Quote className="h-6 w-6" />
+                <p className="mt-3">Espacio para el testimonio de un cliente real.</p>
               </figure>
             ))}
           </div>

@@ -39,3 +39,8 @@ Sube el repositorio a [Vercel](https://vercel.com), añade las variables de ento
 | Portada | Panel de cliente |
 | --- | --- |
 | ![Portada](capturas/1-portada.png) | ![Panel](capturas/4-panel.png) |
+
+## Versión de demostración
+
+`demo/index.html` es una copia de la web en un solo archivo (sin servidor), con reservas en el navegador
+y pagos simulados. Sirve para enseñar la web antes de publicarla en Vercel.

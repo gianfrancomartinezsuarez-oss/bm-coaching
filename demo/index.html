@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es" data-demo>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BM Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{brand:{50:'#eef7f4',100:'#d5ece4',500:'#2f8f74',600:'#23745e',700:'#1c5c4b',900:'#0f2f27'}}}}};
+</script>
+<style>
+/* VOICE: calm, warm, trustworthy coaching practice
+   IDEA: a session planner — the client's next steps, ready to book
+   PICTURE: the "Tu próxima sesión" card; in the panel the booking form itself
+   COLOUR and TYPE: deep green on white, mint accents; Inter
+   LAYOUT: one-page site with nav to footer; client area as separate views */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:#fff;color:#1e293b;overflow-x:clip}
+*{min-width:0}
+.cx{margin-inline:auto;width:100%;max-width:72rem;padding-inline:1.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;padding:.7rem 1.25rem;font-size:.9rem;font-weight:600;transition:.15s;min-height:44px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.bp{background:#23745e;color:#fff}.bp:hover{background:#1c5c4b}
+.bo{border:1px solid #cbd5e1;color:#334155;background:#fff}.bo:hover{border-color:#23745e;color:#1c5c4b}
+.in{width:100%;border:1px solid #cbd5e1;border-radius:.6rem;padding:.65rem .9rem;font-size:16px;outline:none;background:#fff}
+.in:focus{border-color:#2f8f74;box-shadow:0 0 0 3px #d5ece4}
+.lb{display:block;margin-bottom:.25rem;font-size:.875rem;font-weight:500;color:#334155}
+.card{border:1px solid #e2e8f0;border-radius:1rem;background:#fff;padding:1.5rem;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.view{display:none}.view.on{display:block}
+:focus-visible{outline:3px solid #2f8f74;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<header class="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
+  <nav class="cx flex h-16 items-center justify-between">
+    <a href="#inicio" class="text-lg font-bold tracking-tight text-brand-900">BM <span class="text-brand-600">Coaching</span></a>
+    <div class="hidden items-center gap-7 md:flex" id="navLinks"></div>
+    <button id="menuBtn" class="md:hidden p-2" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white md:hidden"><div class="cx flex flex-col gap-3 py-4" id="navLinksM"></div></div>
+</header>
+
+<div class="bg-amber-50 border-b border-amber-200 text-amber-800 text-xs">
+  <p class="cx py-2">Vista de demostración: cuentas y reservas se guardan solo en este navegador, y pagos y mensajes se simulan.</p>
+</div>
+
+<main class="min-h-[70vh]">
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="cx grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+      <div>
+        <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm">Coaching online · 100% personalizado</span>
+        <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight text-brand-900 md:text-5xl" style="text-wrap:balance">Convierte tus metas en <span class="text-brand-600">resultados reales</span></h1>
+        <p class="mt-5 max-w-lg text-lg text-slate-600">Te acompaño a descubrir tu potencial, tomar mejores decisiones y avanzar con un plan claro, a tu ritmo y desde donde estés.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button class="btn bp" data-go="planes">Ver planes</button>
+          <a class="btn bo" href="#panel">Reservar sesión</a>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-8 text-sm">
+          <div><p class="text-2xl font-bold text-brand-900">100%</p><p class="text-slate-500">online</p></div>
+          <div><p class="text-2xl font-bold text-brand-900 whitespace-nowrap">60 min</p><p class="text-slate-500">por sesión</p></div>
+          <div><p class="text-2xl font-bold text-brand-900">1 a 1</p><p class="text-slate-500">personalizado</p></div>
+        </div>
+      </div>
+      <div class="card mx-auto w-full max-w-md bg-white/80">
+        <p class="text-sm font-semibold text-brand-700">Tu próxima sesión</p>
+        <div class="mt-4 space-y-3" id="heroSteps"></div>
+        <a href="#panel" class="btn bp mt-6 w-full">Reservar ahora</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios" class="cx py-20">
+    <h2 class="text-center text-3xl font-bold text-brand-900">¿En qué te puedo ayudar?</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-slate-600">Programas diseñados para cada etapa de tu desarrollo personal y profesional.</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-3" id="services"></div>
+    <div class="mt-16 grid gap-6 md:grid-cols-3" id="steps"></div>
+  </section>
+
+  <section id="sobre-mi" class="bg-brand-900 py-20 text-white">
+    <div class="cx grid items-center gap-10 md:grid-cols-[1fr_2fr]">
+      <div class="mx-auto flex h-48 w-48 items-center justify-center rounded-full bg-brand-600 text-5xl font-bold">BM</div>
+      <div>
+        <h2 class="text-3xl font-bold">Sobre mí</h2>
+        <p class="mt-4 text-brand-100">Acompaño a personas y profesionales en procesos de cambio. Mi enfoque combina herramientas de coaching y planificación práctica para que cada sesión se traduzca en acciones concretas.</p>
+        <p class="mt-3 text-brand-100">Creo que todos tenemos las respuestas dentro; mi trabajo es ayudarte a encontrarlas y a ponerlas en marcha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes" class="cx py-20">
+    <h2 class="text-center text-3xl font-bold text-brand-900">Planes y precios</h2>
+    <p class="mx-auto mb-12 mt-3 max-w-2xl text-center text-slate-600">Elige el formato que mejor se adapta a ti. Pago seguro con tarjeta.</p>
+    <div class="grid gap-6 md:grid-cols-3" id="plans"></div>
+  </section>
+
+  <section id="testimonios" class="bg-slate-50 py-20">
+    <div class="cx">
+      <h2 class="text-center text-3xl font-bold text-brand-900">Lo que dicen mis clientes</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-slate-600">Las opiniones de las personas que han trabajado conmigo aparecerán aquí.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3" id="testis"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="cx py-20">
+    <div class="mx-auto max-w-2xl">
+      <h2 class="text-center text-3xl font-bold text-brand-900">Hablemos</h2>
+      <p class="mb-10 mt-3 text-center text-slate-600">¿Tienes dudas? Escríbeme y te respondo en menos de 24 horas.</p>
+      <form id="contactForm" class="card space-y-4" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="lb" for="cName">Nombre</label><input id="cName" required class="in" placeholder="Tu nombre"></div>
+          <div><label class="lb" for="cEmail">Email</label><input id="cEmail" type="email" required class="in" placeholder="tu@email.com"></div>
+        </div>
+        <div><label class="lb" for="cMsg">¿En qué te puedo ayudar?</label><textarea id="cMsg" required rows="5" class="in" placeholder="Cuéntame un poco sobre tu objetivo..."></textarea></div>
+        <p id="cErr" class="text-sm text-red-600"></p>
+        <button class="btn bp w-full sm:w-auto" type="submit">Enviar mensaje</button>
+      </form>
+      <div id="contactOk" class="card hidden text-center">
+        <p class="text-lg font-semibold text-brand-700">Mensaje listo</p>
+        <p class="mt-1 text-sm text-slate-600">En esta demostración no se envía. En la web real se guarda y te llega para responder.</p>
+        <button class="btn bo mt-4" id="contactAgain">Escribir otro mensaje</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- LOGIN -->
+<section class="view" id="v-login">
+  <div class="cx flex justify-center py-16">
+    <div class="card w-full max-w-md">
+      <h1 class="text-2xl font-bold text-brand-900" id="lTitle">Accede a tu cuenta</h1>
+      <p class="mt-1 text-sm text-slate-500" id="lSub">Gestiona tus sesiones de coaching.</p>
+      <form id="loginForm" class="mt-6 space-y-4" novalidate>
+        <div id="lNameRow" class="hidden"><label class="lb" for="lName">Nombre</label><input id="lName" class="in" autocomplete="name"></div>
+        <div><label class="lb" for="lEmail">Email</label><input id="lEmail" type="email" class="in" autocomplete="email"></div>
+        <div><label class="lb" for="lPass">Contraseña</label><input id="lPass" type="password" class="in" autocomplete="current-password"></div>
+        <p id="lErr" class="text-sm text-red-600"></p>
+        <button class="btn bp w-full" type="submit" id="lBtn">Entrar</button>
+      </form>
+      <p class="mt-5 text-center text-sm text-slate-600"><span id="lSwitchTxt">¿No tienes cuenta?</span>
+        <button class="font-semibold text-brand-700 hover:underline" id="lSwitch" type="button">Regístrate</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL -->
+<section class="view" id="v-panel">
+  <div class="cx py-12">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div><h1 class="text-3xl font-bold text-brand-900" id="pHello">Hola</h1><p class="text-sm text-slate-500" id="pEmail"></p></div>
+      <button class="btn bo" id="logout">Cerrar sesión</button>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      <div class="card"><p class="text-sm text-slate-500">Próximas sesiones</p><p class="mt-1 text-3xl font-bold text-brand-900" id="sUp">0</p></div>
+      <div class="card"><p class="text-sm text-slate-500">Sesiones totales</p><p class="mt-1 text-3xl font-bold text-brand-900" id="sAll">0</p></div>
+      <div class="card flex flex-col justify-center"><p class="text-sm text-slate-500">¿Necesitas más sesiones?</p>
+        <a href="#planes" class="mt-1 font-semibold text-brand-700 hover:underline">Ver planes →</a></div>
+    </div>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[2fr_3fr]">
+      <form id="bookForm" class="card h-fit space-y-4" novalidate>
+        <h2 class="text-lg font-semibold text-brand-900">Reservar una sesión</h2>
+        <div><label class="lb" for="bDate">Fecha</label><input id="bDate" type="date" class="in"></div>
+        <div><label class="lb" for="bTime">Hora</label><select id="bTime" class="in"></select></div>
+        <div><label class="lb" for="bTopic">Tema a trabajar (opcional)</label><textarea id="bTopic" rows="3" class="in" placeholder="Ej.: preparar una entrevista"></textarea></div>
+        <p id="bErr" class="text-sm text-red-600"></p><p id="bOk" class="text-sm text-brand-700"></p>
+        <button class="btn bp w-full" type="submit">Confirmar reserva</button>
+      </form>
+      <div class="space-y-8">
+        <section><h2 class="mb-3 text-lg font-semibold text-brand-900">Próximas sesiones</h2><ul class="space-y-3" id="upList"></ul></section>
+        <section id="pastWrap" class="hidden"><h2 class="mb-3 text-lg font-semibold text-brand-900">Historial</h2><ul class="space-y-3 opacity-70" id="pastList"></ul></section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRACIAS -->
+<section class="view" id="v-gracias">
+  <div class="cx flex justify-center py-24">
+    <div class="card max-w-lg text-center">
+      <svg class="mx-auto text-brand-600" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="m16 24 6 6 10-12"/></svg>
+      <h1 class="mt-4 text-2xl font-bold text-brand-900">¡Gracias por tu compra!</h1>
+      <p class="mt-2 text-slate-600"><span id="gPlan"></span>Ya puedes reservar tu primera sesión desde el área de clientes.</p>
+      <p class="mt-3 text-xs text-amber-700">Pago simulado: en la web real se cobra con Stripe.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3"><a href="#panel" class="btn bp">Reservar sesión</a><a href="#inicio" class="btn bo">Volver al inicio</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="mt-20 border-t border-slate-100 bg-slate-50">
+  <div class="cx flex flex-col gap-4 py-10 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+    <p>© <span id="yr"></span> <span class="font-semibold text-brand-900">BM Coaching</span>. Todos los derechos reservados.</p>
+    <div class="flex flex-wrap gap-6"><a href="#planes" class="hover:text-brand-700">Planes</a><a href="#contacto" class="hover:text-brand-700">Contacto</a><a href="#login" class="hover:text-brand-700">Acceso clientes</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = (d) => `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${d}</svg>`;
+const I = {
+  target: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  brief: ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  brain: ic('<path d="M12 5a3 3 0 0 0-5.8 1A3 3 0 0 0 4 11a3 3 0 0 0 2 5 3 3 0 0 0 6 1zM12 5a3 3 0 0 1 5.8 1A3 3 0 0 1 20 11a3 3 0 0 1-2 5 3 3 0 0 1-6 1z"/>'),
+  heart: ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'),
+  cal: ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  video: ic('<path d="m16 13 5 3V8l-5 3"/><rect x="2" y="6" width="14" height="12" rx="2"/>'),
+  check: '<svg width="16" height="16" class="shrink-0 mt-0.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  quote: ic('<path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 3-2 5-4 5zM14 21c3 0 7-1 7-8V5h-7v7h4c0 3-2 5-4 5z"/>'),
+};
+
+const NAV = [['servicios','Servicios'],['sobre-mi','Sobre mí'],['planes','Planes'],['testimonios','Testimonios'],['contacto','Contacto']];
+const SERVICES = [
+  [I.target,'Coaching personal','Define metas claras, supera bloqueos y crea hábitos que te acerquen a la vida que quieres.'],
+  [I.brief,'Coaching profesional','Impulsa tu carrera: liderazgo, cambio de trabajo, productividad y toma de decisiones.'],
+  [I.brain,'Mentalidad y confianza','Trabaja tu autoestima, gestiona el estrés y desarrolla una mentalidad de crecimiento.'],
+];
+const STEPS = [
+  [I.heart,'1. Sesión de descubrimiento','Hablamos de tu situación y tus objetivos.'],
+  [I.cal,'2. Plan a tu medida','Diseñamos un plan con acciones concretas.'],
+  [I.video,'3. Sesiones online','Avanzamos juntos con seguimiento continuo.'],
+];
+const PLANS = [
+  {id:'sesion',name:'Sesión individual',price:60,period:'pago único',desc:'Ideal para resolver un bloqueo concreto o conocernos.',f:['1 sesión de 60 min','Resumen y plan de acción','Seguimiento por email 7 días']},
+  {id:'mensual',name:'Programa mensual',price:200,period:'al mes',desc:'Acompañamiento continuo para avanzar con constancia.',f:['4 sesiones de 60 min','Plan de objetivos personalizado','Soporte por WhatsApp','Ejercicios y recursos semanales'],hi:true},
+  {id:'trimestral',name:'Transformación 90 días',price:540,period:'pago único',desc:'Un proceso completo para un cambio profundo.',f:['12 sesiones de 60 min','Evaluación inicial y final','Soporte prioritario','Acceso a todos los recursos']},
+];
+const TIMES = ['09:00','10:00','11:00','12:00','16:00','17:00','18:00','19:00'];
+
+const navHtml = NAV.map(([id,l]) => `<a href="#${id}" class="text-sm text-slate-600 hover:text-brand-700">${l}</a>`).join('') + `<a href="#panel" class="btn bp">Área de clientes</a>`;
+$('#navLinks').innerHTML = navHtml;
+$('#navLinksM').innerHTML = navHtml;
+$('#heroSteps').innerHTML = ['Definir objetivo principal','Identificar bloqueos','Plan de acción semanal'].map((t,i) =>
+  `<div class="flex items-center gap-3 rounded-xl bg-brand-50 p-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">${i+1}</span><span class="text-sm text-slate-700">${t}</span></div>`).join('');
+$('#services').innerHTML = SERVICES.map(([i,t,x]) => `<div class="card"><span class="inline-flex rounded-lg bg-brand-50 p-2 text-brand-600">${i}</span><h3 class="mt-4 text-lg font-semibold text-brand-900">${t}</h3><p class="mt-2 text-sm text-slate-600">${x}</p></div>`).join('');
+$('#steps').innerHTML = STEPS.map(([i,t,x]) => `<div class="flex gap-4"><span class="shrink-0 text-brand-600">${i}</span><div><p class="font-semibold text-brand-900">${t}</p><p class="text-sm text-slate-600">${x}</p></div></div>`).join('');
+$('#plans').innerHTML = PLANS.map((p) => `<div class="card flex flex-col ${p.hi ? 'ring-2 ring-brand-100' : ''}" style="${p.hi ? 'border-color:#2f8f74' : ''}">
+  ${p.hi ? '<span class="mb-3 w-fit rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">Más elegido</span>' : ''}
+  <h3 class="text-lg font-semibold text-brand-900">${p.name}</h3><p class="mt-1 text-sm text-slate-500">${p.desc}</p>
+  <p class="mt-5"><span class="whitespace-nowrap text-4xl font-bold text-brand-900">${p.price} €</span> <span class="text-sm text-slate-500">${p.period}</span></p>
+  <ul class="mt-5 flex-1 space-y-2.5 text-sm">${p.f.map((f) => `<li class="flex gap-2">${I.check}${f}</li>`).join('')}</ul>
+  <button class="btn ${p.hi ? 'bp' : 'bo'} mt-6" data-buy="${p.id}">Contratar</button></div>`).join('');
+$('#testis').innerHTML = [1,2,3].map(() => `<figure class="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-sm text-slate-400">${I.quote}<p class="mt-3">Espacio para el testimonio de un cliente real.</p></figure>`).join('');
+$('#bTime').innerHTML = TIMES.map((t) => `<option>${t}</option>`).join('');
+$('#yr').textContent = new Date().getFullYear();
+
+/* almacenamiento local (modo demo) */
+const store = {
+  get(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+let mem = { user: null, bookings: [] };
+const getUser = () => store.get('bm_demo_user', mem.user);
+const setUser = (u) => { mem.user = u; u ? store.set('bm_demo_user', u) : store.del('bm_demo_user'); };
+const getBookings = () => store.get('bm_demo_bookings', mem.bookings);
+const setBookings = (b) => { mem.bookings = b; store.set('bm_demo_bookings', b); };
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fmt = (ds) => { const [y,m,d] = ds.split('-').map(Number); const s = new Date(y, m-1, d).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}); return s[0].toUpperCase() + s.slice(1); };
+const dow = (ds) => { const [y,m,d] = ds.split('-').map(Number); return new Date(y, m-1, d).getDay(); };
+
+/* router por hash */
+const VIEWS = ['login','panel','gracias'];
+let lastPlan = '';
+function route() {
+  const h = location.hash.slice(1) || 'inicio';
+  let v = VIEWS.includes(h) ? h : 'inicio';
+  if (v === 'panel' && !getUser()) { location.hash = 'login'; return; }
+  if (v === 'login' && getUser()) { location.hash = 'panel'; return; }
+  document.querySelectorAll('.view').forEach((el) => el.classList.toggle('on', el.id === 'v-' + v));
+  $('#mobileMenu').classList.add('hidden');
+  if (v === 'panel') renderPanel();
+  if (v === 'gracias') { const p = PLANS.find((x) => x.id === lastPlan); $('#gPlan').innerHTML = p ? `Has contratado <strong>${esc(p.name)}</strong>. ` : ''; }
+  const target = v === 'inicio' && h !== 'inicio' ? document.getElementById(h) : null;
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; return; }
+  const buy = e.target.closest('[data-buy]');
+  if (buy) { lastPlan = buy.dataset.buy; location.hash = 'gracias'; }
+});
+$('#menuBtn').addEventListener('click', () => {
+  const m = $('#mobileMenu'); m.classList.toggle('hidden');
+  $('#menuBtn').setAttribute('aria-expanded', String(!m.classList.contains('hidden')));
+});
+
+/* contacto */
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('#contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = $('#cName').value.trim(), m = $('#cEmail').value.trim(), t = $('#cMsg').value.trim();
+  if (!n || !m || !t) return $('#cErr').textContent = 'Completa todos los campos.';
+  if (!emailOk(m)) return $('#cErr').textContent = 'El email no es válido.';
+  $('#cErr').textContent = ''; e.target.reset();
+  $('#contactForm').classList.add('hidden'); $('#contactOk').classList.remove('hidden');
+});
+$('#contactAgain').addEventListener('click', () => { $('#contactOk').classList.add('hidden'); $('#contactForm').classList.remove('hidden'); });
+
+/* login / registro */
+let mode = 'login';
+function setMode(m) {
+  mode = m; const reg = m === 'registro';
+  $('#lTitle').textContent = reg ? 'Crea tu cuenta' : 'Accede a tu cuenta';
+  $('#lSub').textContent = reg ? 'Empieza a reservar tus sesiones.' : 'Gestiona tus sesiones de coaching.';
+  $('#lNameRow').classList.toggle('hidden', !reg);
+  $('#lBtn').textContent = reg ? 'Crear cuenta' : 'Entrar';
+  $('#lSwitchTxt').textContent = reg ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?';
+  $('#lSwitch').textContent = reg ? 'Inicia sesión' : 'Regístrate';
+  $('#lPass').autocomplete = reg ? 'new-password' : 'current-password';
+  $('#lErr').textContent = '';
+}
+$('#lSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'registro' : 'login'));
+$('#loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#lName').value.trim(), email = $('#lEmail').value.trim(), pass = $('#lPass').value;
+  if (mode === 'registro' && !name) return $('#lErr').textContent = 'Escribe tu nombre.';
+  if (!emailOk(email)) return $('#lErr').textContent = 'El email no es válido.';
+  if (pass.length < 6) return $('#lErr').textContent = 'La contraseña debe tener al menos 6 caracteres.';
+  const prev = store.get('bm_demo_known', {});
+  if (mode === 'registro') { prev[email] = name; store.set('bm_demo_known', prev); }
+  setUser({ email, name: mode === 'registro' ? name : (prev[email] || '') });
+  e.target.reset(); location.hash = 'panel';
+});
+$('#logout').addEventListener('click', () => { setUser(null); location.hash = 'inicio'; });
+
+/* panel */
+let pendingCancel = null;
+function row(b, canCancel) {
+  const right = b.status === 'cancelada' ? '<span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500">Cancelada</span>'
+    : canCancel ? `<button class="btn bo !min-h-0 px-3 py-1.5 text-xs" data-cancel="${esc(b.id)}">${pendingCancel === b.id ? '¿Seguro? Pulsa otra vez' : 'Cancelar'}</button>`
+    : '<span class="rounded-full bg-brand-50 px-3 py-1 text-xs text-brand-700">Realizada</span>';
+  return `<li class="card flex items-center justify-between gap-4 !p-4"><div><p class="font-medium text-brand-900">${esc(fmt(b.date))}</p>
+    <p class="mt-1 text-sm text-slate-500"><span class="whitespace-nowrap">${esc(b.time)}</span>${b.topic ? ' · ' + esc(b.topic) : ''}</p></div>${right}</li>`;
+}
+function renderPanel() {
+  const u = getUser(); if (!u) return;
+  $('#pHello').textContent = 'Hola' + (u.name ? ', ' + u.name : '');
+  $('#pEmail').textContent = u.email;
+  $('#bDate').min = today();
+  const t = today(), all = getBookings().slice().sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+  const up = all.filter((b) => b.status === 'confirmada' && b.date >= t);
+  const past = all.filter((b) => b.date < t || b.status === 'cancelada');
+  $('#sUp').textContent = up.length;
+  $('#sAll').textContent = all.filter((b) => b.status === 'confirmada').length;
+  $('#upList').innerHTML = up.length ? up.map((b) => row(b, true)).join('') : '<li class="card text-sm text-slate-500">Aún no tienes sesiones reservadas.</li>';
+  $('#pastList').innerHTML = past.map((b) => row(b, false)).join('');
+  $('#pastWrap').classList.toggle('hidden', !past.length);
+}
+$('#upList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-cancel]'); if (!btn) return;
+  const id = btn.dataset.cancel;
+  if (pendingCancel !== id) { pendingCancel = id; return renderPanel(); }
+  pendingCancel = null;
+  setBookings(getBookings().map((b) => b.id === id ? { ...b, status: 'cancelada' } : b));
+  renderPanel();
+});
+$('#bookForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const date = $('#bDate').value, time = $('#bTime').value, topic = $('#bTopic').value.trim();
+  $('#bErr').textContent = ''; $('#bOk').textContent = '';
+  if (!date) return $('#bErr').textContent = 'Elige una fecha.';
+  if (date < today()) return $('#bErr').textContent = 'Elige una fecha a partir de hoy.';
+  if (dow(date) === 0) return $('#bErr').textContent = 'Los domingos no hay sesiones. Elige otro día.';
+  const list = getBookings();
+  if (list.some((b) => b.status === 'confirmada' && b.date === date && b.time === time)) return $('#bErr').textContent = 'Ya tienes una sesión reservada en esa fecha y hora.';
+  setBookings([...list, { id: String(Date.now()), date, time, topic, status: 'confirmada' }]);
+  e.target.reset();
+  $('#bOk').textContent = `Sesión reservada para el ${fmt(date).toLowerCase()} a las ${time}.`;
+  renderPanel();
+});
+
+route();
+}
+</script>
+</body>
+</html>
