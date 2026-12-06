@@ -33,3 +33,9 @@ Los precios y planes se editan en `src/lib/plans.ts`; los textos de la portada e
 ## Publicar
 
 Sube el repositorio a [Vercel](https://vercel.com), añade las variables de entorno y despliega.
+
+## Capturas
+
+| Portada | Panel de cliente |
+| --- | --- |
+| ![Portada](capturas/1-portada.png) | ![Panel](capturas/4-panel.png) |
